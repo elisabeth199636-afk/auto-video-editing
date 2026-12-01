@@ -55,6 +55,7 @@ python3 -B ~/.codex/skills/yingke-autoclip/scripts/new_task.py --topic "新主�
 4. 完整稿合成一次，复制provider.mp3、audio.wav、words.json、alignment.json和metadata到本任务。Key及时清除，FFmpeg子进程不携带Key。
 5. 该客户端验证音频时长最多180秒/请求，正文通常需略短于180秒以容纳停顿。更长稿先按用户分集需求拆成独立集；若确需拼接多请求，先明确将有多段现有TTS调用，并实现每段字词时钟偏移，不能直接放宽限制或重发失败请求。
 6. HTTP失败、终止事件缺失或不确定计费账本时保留成功文件，不自动重试、不删除账本后盲目再发；核对缓存和已完成输出后决定恢复点。禁止把原始服务错误正文或鉴权头写日志。
+7. 当前映刻制作预设使用`Settings(..., audible_watermark=False)`，对应官方可选的`additions.aigc_watermark=false`，避免末尾节奏声；`aigc_metadata.enable`仍为true，画面继续标明AI配音。客户端全局默认True及其旧缓存标识不变。新设置的缓存与旧设置隔离，不能修改旧provider.mp3/WAV来伪造无节奏源。新合成仍可能消耗额度，本次维护不调用TTS；正式出片复核最后3秒的源音频与导出音轨。官方接口文档：https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh 。参数可选不代表已核验各平台的具体标识要求。
 
 ## 输出与素材记录
 

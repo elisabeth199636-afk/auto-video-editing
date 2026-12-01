@@ -15,7 +15,7 @@ PARAGRAPHS=[
  '现在就试一次：说清任务，补足背景，写明约束。下一期，继续拆解AI该在什么时候使用工具。',
 ]
 PILOT='同样用AI，为什么你得到的总是套话？先说清任务，补足背景，再写明约束。把相关资料放到同一张工作台上。这是一段人工智能配音试听。'
-SETTINGS=Settings(speaker='zh_female_mizai_uranus_bigtts',speed=.90,instruction='自然清晰的中文教程解说，语速适中，条理分明。重点词适度强调，不使用夸张卡通腔。英文AI、OpenAI和token发音清晰。')
+SETTINGS=Settings(speaker='zh_female_mizai_uranus_bigtts',speed=.90,instruction='自然清晰的中文教程解说，语速适中，条理分明。重点词适度强调，不使用夸张卡通腔。英文AI、OpenAI和token发音清晰。',audible_watermark=False)
 THEME={'background':'#F2EDE4','ink':'#222222','dark':'#171717','brand':'#B95536','light_brand':'#E9C4AF','muted':'#66615B','line':'#C5BFB4','green':'#227D60','font':FONT}
 NAMES=['先整理工作台','对话如何变成上下文','把需求说具体','三件事逐一补齐','换话题时整理上下文','带走这三个动作']
 READING_DURATIONS=[9,13,17,11,14,9]

@@ -30,6 +30,22 @@
 
 详细选型快照另见 [TECH_SELECTION.json](news_evidence/TECH_SELECTION.json)。它是当时的依赖审阅记录，不是锁文件，也不代替后续版本复核。
 
+## v1.2 分镜导演升级的对应项目
+
+本轮实际读取以下仓库的README、LICENSE、依赖及代表性源码/目录树。组件为独立实现，没有复制这些参考项目代码或安装其技能。逐项目树哈希见[选型审阅记录](storyboard_director/TECH_REFERENCE_AUDIT.json)。
+
+| 项目 | 对应能力 | 本次使用状态与许可 |
+| --- | --- | --- |
+| [Shotkit](https://github.com/whystrohm/shotkit) | 分镜板、卡片审核、来源哈希与方案导出 | 设计参考，未安装Canvas或调用其MCP；[Apache-2.0](https://github.com/whystrohm/shotkit/blob/main/LICENSE)；其Remotion渲染依赖不自动成为本项目依赖 |
+| [Motion Script](https://github.com/marcoantoniovillalva-bot/motion-script) | 根据字幕规划B-roll、动效选择 | 参考`broll-plan.mjs`思路，未调用OpenRouter或其Windows流程；[MIT正文及范围排除](https://github.com/marcoantoniovillalva-bot/motion-script/blob/master/LICENSE)，字体、媒体及品牌Logo另行适用 |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | HTML/JS独立动效渲染、竖屏MP4、Alpha MOV | **可选独立适配已实测**，主路径仍为Pillow/FFmpeg；隔离npm版0.10.4、Node>=22.19、Chrome、FFmpeg；[Apache-2.0](https://github.com/heygen-com/hyperframes/blob/main/LICENSE)。仓库main0.10.5未在npm查到，未虚构该版本安装成功 |
+| [GSAP](https://github.com/greensock/GSAP) | HyperFrames技术验证中的可定位动画时间轴 | Probe使用HyperFrames附带的3.14.2，库文件不在本仓库；适用独立[Standard License](https://gsap.com/community/standard-license/)，含禁止用途条款，不能把它按Apache/MIT宣传；当前分镜编辑器未以GSAP实现无代码动画构建 |
+| [PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | 内容切点检测方案评估 | 当前未安装，未宣称视频视觉语义理解；合法本地切片用现有FFmpeg。当前Python>=3.10及OpenCV/numpy依赖，[BSD-3-Clause](https://github.com/Breakthrough/PySceneDetect/blob/main/LICENSE) |
+| [FireRed-OpenStoryline](https://github.com/FireRedTeam/FireRed-OpenStoryline) | 节点编排、Style Skills、素材故事线结构 | 仅架构参考，未导入其ML环境、MCP或TTS；[Apache-2.0](https://github.com/FireRedTeam/FireRed-OpenStoryline/blob/main/LICENSE) |
+| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | Agent制作流程、分镜与渲染器边界 | 仅比较架构；[AGPL-3.0](https://github.com/OpenMontageInc/OpenMontage/blob/main/LICENSE)；没有复制、链接或将其代码纳入本项目 |
+
+HyperFrames本机Probe曾自动缓存Google Fonts Inter；字体缓存、npm依赖、GSAP库及样片均不在公开源码中分发。默认路径继续复用上表的Pillow、FFmpeg及Noto字体，没有新增Python依赖或付费服务。关闭导演模块不要求安装HyperFrames。
+
 ## 外部服务与软件
 
 - 豆包语音合成2.0：用户已开通的外部TTS服务，非开源组件，按账户和音色服务条款使用。Key不在本仓库。

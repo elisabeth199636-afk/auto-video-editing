@@ -1,0 +1,9 @@
+{
+  "background":"#F2EDE4", "ink":"#222222", "dark":"#171717", "accent":"#A5442A",
+  "muted":"#625E57", "line":"#B9B2A8", "up":"#227D60", "down":"#BD3838",
+  "font":null, "title_size":82, "body_size":46, "caption_size":44,
+  "source_size":26, "radius":18, "stroke":2, "spacing":24,
+  "safe_left":80, "safe_right":180, "safe_top":160, "caption_y":1430,
+  "caption_bottom":1660, "safe_bottom":250, "animation_seconds":0.65,
+  "easing":"ease_out_cubic", "transition":"cut"
+}

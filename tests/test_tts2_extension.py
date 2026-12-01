@@ -61,6 +61,24 @@ class TTS2Case(unittest.TestCase):
         self.assertTrue(add['aigc_metadata']['enable'])
     def test_v3_voice_rejected(self):
         with self.assertRaises(TTSError):Settings(speaker='multi_male_youyoujunzi_v3_uranus_bigtts')
+    def test_audible_rhythm_option_keeps_metadata_and_partitions_cache(self):
+        with tempfile.TemporaryDirectory() as d:
+            transport=FixtureTransport(self.audio)
+            legacy=Client(d,Settings(),transport).synthesize('你好。')
+            settings=Settings(audible_watermark=False)
+            quiet=Client(d,settings,transport).synthesize('你好。')
+            again=Client(d,settings,transport).synthesize('你好。')
+            self.assertEqual(transport.calls,2)
+            self.assertNotEqual(legacy['directory'],quiet['directory'])
+            self.assertTrue(again['cache_hit'])
+            self.assertFalse(quiet['metadata']['watermark_requested'])
+            self.assertTrue(quiet['metadata']['implicit_metadata_requested'])
+            additions=json.loads(quiet['metadata']['request']['req_params']['additions'])
+            self.assertFalse(additions['aigc_watermark'])
+            self.assertTrue(additions['aigc_metadata']['enable'])
+    def test_audible_rhythm_requires_boolean(self):
+        for value in ['false',0,None]:
+            with self.assertRaises(TTSError):Settings(audible_watermark=value)
     def test_stream_reassembles_utf8_and_base64(self):
         out=io.BytesIO();sentences,usage=assemble(FixtureTransport(self.audio).chunks({}),out)
         self.assertEqual(out.getvalue(),self.audio)

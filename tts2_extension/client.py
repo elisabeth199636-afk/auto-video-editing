@@ -37,6 +37,7 @@ class Settings:
     pitch: int = 0
     instruction: str = '理性沉稳，自然口语化，重点数据适度重读，避免新闻播报腔。'
     sample_rate: int = 48000
+    audible_watermark: bool = True
 
     def __post_init__(self):
         if not re.fullmatch(r'zh_[A-Za-z0-9_]+_uranus_bigtts', self.speaker):
@@ -51,23 +52,30 @@ class Settings:
             raise TTSError('invalid_instruction')
         if self.sample_rate != 48000:
             raise TTSError('sample_rate_must_be_48000')
+        if type(self.audible_watermark) is not bool:
+            raise TTSError('invalid_audible_watermark')
 
     def request(self, text):
         if not isinstance(text, str) or not text.strip() or len(text) > 3000:
             raise TTSError('invalid_text_length')
         # MP3 preserves provider metadata and avoids guessing PCM bit depth.
         # The original MP3 is retained; a 48kHz PCM WAV is decoded locally.
+        identity_settings = asdict(self)
+        # Preserve the exact legacy request/cache identity for the default.
+        # Turning off the optional audible rhythm must use a separate cache.
+        if self.audible_watermark:
+            identity_settings.pop('audible_watermark')
         additions = {
             'explicit_language': 'zh-cn',
             'context_texts': [self.instruction],
             'post_process': {'pitch': self.pitch},
             'max_length_to_filter_parenthesis': 0,
-            'aigc_watermark': True,
+            'aigc_watermark': self.audible_watermark,
             'aigc_metadata': {
                 'enable': True, 'content_producer': 'Volcengine Doubao TTS 2.0',
                 'content_propagator': 'AutoClip local video production',
                 'produce_id': digest(text.encode())[:24],
-                'propagate_id': digest(canonical(asdict(self)))[:24],
+                'propagate_id': digest(canonical(identity_settings))[:24],
             },
         }
         return {'user': {'uid': 'autoclip-local'}, 'namespace': 'BidirectionalTTS', 'req_params': {
@@ -240,7 +248,8 @@ class Client:
                     'resource_id':RESOURCE, 'endpoint':URL, 'request':body, 'live':self.transport.live,
                     'cache_key':key, 'duration_seconds':duration, 'usage':usage,
                     'sample_rate':48000, 'ai_label':'AI生成配音',
-                    'provider_mp3_retained':True, 'watermark_requested':True,
+                    'provider_mp3_retained':True, 'watermark_requested':self.settings.audible_watermark,
+                    'implicit_metadata_requested':True,
                     'elapsed_seconds':round(time.monotonic()-started, 3),
                     'hashes':{p.name:digest(p.read_bytes()) for p in tmp.iterdir() if p.is_file()}}
                 write_json(tmp/'metadata.json', metadata)

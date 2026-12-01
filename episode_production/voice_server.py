@@ -105,12 +105,17 @@ class Production:
                 # Motion failures fall back to original static scene layouts.
                 target=TASK/'10_Output/02_第一期_咪仔2.0_静态回退版.mp4'
                 report=renderer.encode(target,self.audio_root/'完整配音/audio.wav',mode='basic')
+            try:
+                from storyboard_director.integration import after_render
+                target=after_render(target,TASK,timeline)
+            except Exception:
+                save(TASK/'09_Storyboard/director-hook-error.json',{'status':'fallback_original','error_code':'director_import_or_hook_failed'})
             quality=verify(target,timeline['duration'],True)
             quality.update(tail_padding_seconds=timeline['duration']-timeline['audioDurationSeconds'],full_human_listening='pending',original_source_footage_used=False)
             save(TASK/'10_Output/voice-render-report.json',report);save(TASK/'10_Output/voice-quality-report.json',quality)
             self.files['final.mp4']=target;self.files['captions.srt']=TASK/'08_Subtitles/第一期_咪仔2.0_实际配音.srt'
             manifest=json.loads((TASK/'manifest.json').read_text());manifest['voice_gate']='technical_pilot_checked_audio_generated_full_listening_pending'
-            manifest['assets'].append({'asset_id':'TTS-MIZAI-01','title':'咪仔2.0中文原创解说','source_url':'https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh','publisher':'Volcengine Doubao 2.0','published_at':time.strftime('%Y-%m-%d'),'accessed_at':time.strftime('%Y-%m-%d'),'local_path':str((self.audio_root/'完整配音/provider.mp3').relative_to(TASK)),'license_type':'generated under user subscribed service; account terms apply','commercial_use_allowed':None,'attribution_required':None,'permission_verified':False,'usage_status':'pending_review','suggested_start_time':0,'suggested_end_time':timeline['audioDurationSeconds'],'related_scene':'all','fallback_asset':'silent preview','notes':'音频水印保留；全片显示AI生成配音；未伪称审阅用户合同。'})
+            manifest['assets'].append({'asset_id':'TTS-MIZAI-01','title':'咪仔2.0中文原创解说','source_url':'https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh','publisher':'Volcengine Doubao 2.0','published_at':time.strftime('%Y-%m-%d'),'accessed_at':time.strftime('%Y-%m-%d'),'local_path':str((self.audio_root/'完整配音/provider.mp3').relative_to(TASK)),'license_type':'generated under user subscribed service; account terms apply','commercial_use_allowed':None,'attribution_required':None,'permission_verified':False,'usage_status':'pending_review','suggested_start_time':0,'suggested_end_time':timeline['audioDurationSeconds'],'related_scene':'all','fallback_asset':'silent preview','notes':'可听节奏标识请求：'+str(result['metadata']['watermark_requested'])+'；隐式元数据标识请求开启；保留源音频；全片显示AI生成配音；未伪称审阅用户合同。'})
             save(TASK/'manifest.json',manifest)
             self.update('complete',video=str(target),srt=str(TASK/'08_Subtitles/第一期_咪仔2.0_实际配音.srt'),quality=str(TASK/'10_Output/voice-quality-report.json'),full_listening_pending=True)
         except Exception as e:self.failed(e)

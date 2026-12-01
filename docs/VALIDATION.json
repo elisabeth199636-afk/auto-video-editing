@@ -1,20 +1,31 @@
 {
   "checked_on": "2026-12-01",
+  "release": "yingke-autoclip-v1.2",
+  "workstation_source_commit": "98f2cc4",
   "public_source_copy": {
-    "discovered_tests": 84,
-    "passed_tests": 59,
+    "discovered_tests": 105,
+    "passed_tests": 80,
     "skipped_historical_fixture_tests": 25,
     "paid_tts_requests": 0,
-    "new_packages_installed": 0
+    "new_packages_installed_during_publication": 0
   },
   "prior_workstation_acceptance": {
-    "offline_tests_passed": 84,
-    "browser_fixture_groups_passed": 8,
+    "offline_tests_passed": 105,
+    "director_browser_checks_passed": 11,
     "protected_private_files_unchanged": 676,
-    "news_visual_sample_seconds": 84,
-    "audio_in_news_visual_sample": false,
-    "real_X_public_access": "failed",
+    "director_sample_seconds": 43.833333333333336,
+    "director_sample_shots": 10,
+    "director_sample_size": [
+      1080,
+      1920
+    ],
+    "director_sample_fps": 30,
+    "director_sample_audio_tracks": 1,
+    "hyperframes_isolated_version": "0.10.4",
+    "hyperframes_alpha_pixels_verified": true,
+    "NLE_import_tested": false,
+    "real_X_logged_in_access": "not_integrated",
     "private_fixtures_published": false
   },
-  "scope": "Public-copy tests and prior workstation evidence are distinct. No private data or historical baseline is included."
+  "scope": "Public-copy tests and prior workstation acceptance are distinct. No private media, authenticated browser state, API keys, font binaries, npm dependencies or workstation Git history are included."
 }

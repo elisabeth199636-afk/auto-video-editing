@@ -33,6 +33,7 @@ def create(topic,episode=None,duration=None,mode='motion',output_root=None,runti
     video={**config['video'],'mode':mode,'target_seconds':duration or config['video']['default_target_seconds']}
     job={'schema_version':'yingke-autoclip-task-1','workflow':config['display_name'],'preset_id':config['preset_id'],'topic':topic,'episode':episode,'created_at':now.isoformat(),'runtime_root':str(root),'output_directory':str(task),'video':video,'tts':dict(config['tts']),'status':'initialized_not_produced','gates':{'facts':'pending','selected_asset_rights':'pending','voice':'pending','render':'pending'},'network_calls_on_initialization':0,'prior_projects_modified':False}
     job['news_evidence']={**config.get('news_evidence',{}),'enabled':mode=='motion' and not disable_evidence}
+    job['storyboard_director']={'enabled':mode=='motion','module':'storyboard_director','planner':'chat_or_explainable_rules','timing_required':'actual_audio_alignment','failure_policy':'original_video','preview_review':'optional_user_can_request'}
     save(task/'task.json',job);save(task/'06_Graphics/theme.json',theme)
     save(task/'manifest.json',{'schema':'yingke-assets-1','assets':[],'release_gate':'pending_facts_rights_and_production'})
     save(task/'storyboard.json',{'schema':'yingke-storyboard-1','scenes':[],'cues':[],'timing_source':'not_planned'})

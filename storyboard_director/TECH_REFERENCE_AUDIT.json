@@ -1,0 +1,78 @@
+{
+  "checked_on": "2026-12-01",
+  "no_upstream_code_copied": true,
+  "python_dependencies_added": 0,
+  "references": [
+    {
+      "repository": "whystrohm/shotkit",
+      "url": "https://github.com/whystrohm/shotkit",
+      "tree_sha": "8ec296c760389e4a3e11b06b42ddd2d00afa1f7b",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "readme_and_license_read": true
+    },
+    {
+      "repository": "marcoantoniovillalva-bot/motion-script",
+      "url": "https://github.com/marcoantoniovillalva-bot/motion-script",
+      "tree_sha": "6d72dbc45bd11d2f4558ad57ac4eeeee9aaf5770",
+      "default_branch": "master",
+      "license": "MIT with font/media/logo exclusions",
+      "readme_and_license_read": true
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "tree_sha": "dee838948d148b4f4265b6c643bcf4fb5ec33e2e",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "readme_and_license_read": true
+    },
+    {
+      "repository": "Breakthrough/PySceneDetect",
+      "url": "https://github.com/Breakthrough/PySceneDetect",
+      "tree_sha": "7136a77ccdde910b8c88d2e8d4a7d7cdbd95b17a",
+      "default_branch": "main",
+      "license": "BSD-3-Clause",
+      "readme_and_license_read": true
+    },
+    {
+      "repository": "FireRedTeam/FireRed-OpenStoryline",
+      "url": "https://github.com/FireRedTeam/FireRed-OpenStoryline",
+      "tree_sha": "c9e945215586f45c12a61c1951ee9a8e9c43a027",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "readme_and_license_read": true
+    },
+    {
+      "repository": "OpenMontageInc/OpenMontage",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "tree_sha": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+      "default_branch": "main",
+      "license": "AGPL-3.0",
+      "readme_and_license_read": true
+    }
+  ],
+  "runtime": {
+    "primary": "existing Pillow + FFmpeg",
+    "hyperframes": {
+      "repo_main_version": "0.10.5",
+      "npm_requested_version_result": "E404/ETARGET",
+      "installed_isolated_version": "0.10.4",
+      "added_npm_packages": 78,
+      "telemetry_disabled": true,
+      "render": "3s 1080x1920 30fps verified",
+      "alpha": "MOV export succeeded; alpha extrema verification recorded separately",
+      "gsap_license": "https://gsap.com/community/standard-license/",
+      "gsap_bundled_version": "3.14.2",
+      "gsap_in_editor": false,
+      "fonts": "existing Noto OFL for primary; HyperFrames probe fetched/cached Inter from Google Fonts; not packaged in public source"
+    },
+    "scenedetect": "not installed; local cuts use FFmpeg",
+    "paid_api_calls": 0
+  },
+  "mcp": {
+    "shotkit": "README supports Canvas MCP distributed separately; not installed or invoked",
+    "FireRed": "mcp source directories inspected; not installed"
+  },
+  "scope": "Phase0/1 plus minimal independent render, editor and export verification; not all Phase2-5 complete"
+}

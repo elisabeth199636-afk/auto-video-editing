@@ -22,6 +22,15 @@ config/skill-backups/
 *.wav
 *.mp3
 *.aiff
+*.mov
+*.MOV
+*.webm
+*.m4a
+*.zip
+*.ttf
+*.otf
+.auth/
+playwright/.auth/
 *.db
 *.sqlite*
 *.tar.gz

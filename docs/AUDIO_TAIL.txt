@@ -1,0 +1,13 @@
+2026-12-01 · X登录与片尾节奏排查
+
+X：现有news_evidence/browser.py使用新建的headless Chrome context，默认storage_state=None。用户日常Chrome中的登录不会自动共享。已有显式storage-state读取接口；首次专用浏览器登录及自动复用仍未完成，本次没有读取主Chrome资料或cookie，也没有声称验证真实X访问成功。
+
+声音：第一、二集的实际TTS请求均设置aigc_watermark=true；官方HTTP接口文档说明其会在合成末尾添加节奏标识。两集provider.mp3、工作WAV及含1秒封面的最终视频，在末词后出现同样的约-18.5dBFS固定短节奏；成片时钟与源音频相差1秒，符合封面延迟。不是本次转码才新增的声响。分析是信号检查及配置核对，不冒充人工完整试听或水印鉴定。
+
+后续：Settings新增可选audible_watermark。客户端全局默认True，默认请求的propagate_id及缓存键与旧版一致；映刻制片预设显式False，隐式元数据标识请求仍为True，画面仍显示AI生成配音。不同设置缓存隔离；请求结果日志记录实际开关。现有音频、缓存、成片不裁切、不覆盖，不自动付费重合成。
+
+音色、语速、音量、音高、模型、endpoint及鉴权不变。3.0模块不变。平台及账号若有额外标识要求按实际要求执行；未验证最终转码中的隐式水印完整性。
+
+回滚：本次变更为独立Git提交；恢复该提交涉及的源码及技能参考即可。已有音视频无须回滚。也可仅在新的Settings中传入audible_watermark=True恢复结尾节奏。安装技能的修改前副本保存于独立排查输出目录。
+
+官方说明：https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh

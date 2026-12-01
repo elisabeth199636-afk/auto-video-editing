@@ -1,12 +1,12 @@
 # 自动视频剪辑 · 映刻 AutoClip
 
-在Codex聊天中提交链接、合法素材或文稿，调度本机工具制作中文竖屏短视频。此仓库保存**映刻 AutoClip v1.1的增量源码与技能**，包括新闻证据截图、原创信息动效、豆包2.0配音适配、字幕时间轴及视频导出。
+在Codex聊天中提交链接、合法素材或文稿，调度本机工具制作中文竖屏短视频。此仓库保存**映刻 AutoClip v1.2的增量源码与技能**，包括AI分镜导演MVP、本地分镜编辑器、独立镜头缓存与渲染、新闻证据截图、豆包2.0配音、字幕时间轴及素材包导出。
 
-当前入口仍是聊天，由Codex完成内容核对和模块调度。新主题需要独立分镜与小适配器；现有案例不是任意话题的一键CLI。AutoClip Desktop作为外部本机环境使用，其安装程序及资源不在本仓库分发。
+当前入口仍是聊天，由Codex完成内容核对和模块调度。通用分镜CLI消费已经对齐的文稿/字幕/音频；它不等于任意链接自动调研到成片的无人值守CLI。历史案例适配器保留原主题，不能直接改名运行来制作新视频。AutoClip Desktop作为外部本机环境使用，其安装程序及资源不在本仓库分发。
 
 ## 工作流程
 
-素材输入 → 来源与事实核验 → 脚本/分镜 → 证据截图与素材权限 → 配音 → 字词时间戳对齐 → 画面增强 → 视觉检查 → MP4、字幕、封面和发布文案。
+素材输入 → 来源与事实核验 → 脚本 → 豆包2.0配音 → 精确字幕时间轴 → 分镜导演规划 → 素材匹配与权限核对 → 可选分镜审核 → 独立镜头渲染 → 合成、视觉检查 → MP4、字幕、素材包、封面和发布文案。
 
 默认输出1080×1920、9:16、30fps。Motion可回退Basic；保留原片，新增任务与增强版分别保存。配音预设为豆包语音合成2.0「黑猫侦探社咪仔2.0」，语速0.90、音量1.0、音高0、48kHz。
 
@@ -20,11 +20,44 @@
 | X普通、图片、引用和长文本结构 | 明确标记的本地夹具通过，不等同于真实X访问已打通 |
 | NewsHighlight、TweetCard、NewsCollage | 已实现；高亮、局部放大、逐段显示、透视和多卡片入场 |
 | TTS/字幕/合成 | 复用现有2.0客户端、缓存、官方词时间与FFmpeg |
+| AI Storyboard Director | Phase0/1和最小渲染闭环已验收；当前聊天视觉方案导入 + 可解释规则回退，无新增付费分镜模型 |
+| 本地分镜工作台 | 编辑文字/模板/已审核素材、锁定、撤销/恢复、单镜头预览、受约束的相邻边界调整 |
+| 独立镜头与素材包 | 内容哈希缓存、无字幕无声动效、合法本地源片裁切、参数源文件和完整MP4；每次导出新目录 |
+| T01–T12模板 | 统一临时Theme的参数化基础实现；T05为显式核验数据柱状图，精细美术和复杂图表尚待完成 |
+| HyperFrames | 0.10.4隔离验证HTML/GSAP竖屏MP4及透明MOV；可选适配，尚未替代默认Pillow/FFmpeg引擎 |
 | 新闻视频获取、ASR、镜头切分 | 尚未接入本引擎的完整生产链 |
 | AI自动排序及视频视觉语义复核 | 尚未完成；目前使用经过上下文核对的显式绑定 |
 | Remotion | 已评估许可，当前未安装、未作为运行时依赖 |
 
 完整开源项目对应关系见 [OPEN_SOURCE.md](OPEN_SOURCE.md)。软件许可与新闻/推文/视频内容使用权分别审核。
+
+本次升级的接入设计、阶段结果与回滚说明见 [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)、[PHASE_REPORT.md](PHASE_REPORT.md)。长片视觉理解、ASR、自动网络素材排序、镜头复制/重排与同步重配音、Figma/MasterGo导入和稳定X登录会话仍未完成。
+
+## 分镜导演的最小运行方式
+
+先完成下方本机路径配置，再提供实际配音时间轴或已对齐的SRT。无阅读预览冒充实际配音时钟，无额外TTS调用。
+
+```bash
+python3 -B -m storyboard_director plan \
+  --srt /path/to/aligned.srt --audio /path/to/narration.wav \
+  --output /path/to/new-director-project --title 科技选题
+python3 -B -m storyboard_director serve /path/to/new-director-project
+python3 -B -m storyboard_director render /path/to/new-director-project
+python3 -B -m storyboard_director render /path/to/new-director-project --shot S001
+```
+
+已有时间轴可用`--timeline /path/to/timeline.json`代替`--srt`。分镜可先由当前聊天模型理解内容后导入；规则为离线基础，不冒充已调用额外AI服务。细节见[模块运行说明](storyboard_director/README.md)。分镜页只监听127.0.0.1，地址含临时访问token，不应公开分享。
+
+旧任务缺少启用配置时继续原路径。新Motion任务开启导演；Basic关闭，或将`task.json`的`storyboard_director.enabled`设为false。单镜头失败回退原创画面，整个模块失败保留旧视频。历史样片/音频没有随源码公开，因此`storyboard_director.demo`需要你自有的对应样本；通用CLI及自包含测试不要求这些私有文件。
+
+HyperFrames是可选项，普通路径不需要Node依赖。如需自行复测隔离CLI：
+
+```bash
+npm install --ignore-scripts --no-audit --no-fund \
+  --prefix private/hyperframes-probe hyperframes@0.10.4
+```
+
+需要Node>=22.19、系统Chrome与FFmpeg；独立适配器不自动安装或调用云服务。HyperFrames与GSAP、字体/素材的许可分别适用。透明通道像素已验证，Premiere/Resolve等软件的实机导入尚未验证。
 
 ## 本机配置
 
@@ -82,11 +115,13 @@ X访问失败时按 [截图提交说明](docs/X_SCREENSHOTS.md)补充。少量�
 
 缓存命中复用音频。失败/不确定请求不自动重发，避免重复费用。没有Key时可生成无配音画面预览及完整文稿，阅读SRT必须明确标记为未对齐声音。
 
+映刻预设不请求豆包可选的结尾节奏声（`audible_watermark=False`），继续请求隐式元数据标识，并保留画面AI配音说明。客户端默认True及旧缓存保持兼容，两个设置缓存隔离；不裁掉已有源音频中的标识。该优化没有更换模型、音色、语速或鉴权。见[片尾声音记录](docs/AUDIO_TAIL.txt)。
+
 `tts_extension/`保留独立3.0适配代码，未作为当前默认配音路径；不要混用2.0和3.0的音色、请求及鉴权参数。
 
 ## 验证记录
 
-本机完整工作流曾通过84项离线测试、8组本地浏览器夹具及676个旧文件保护检查；真实NASA历史报道制作过84秒无配音画面验收片。样片、原始网页截图、声音和私有基线没有上传。
+最新本机源码通过105项回归、11项分镜页浏览器交互检查；676个旧文件保护检查通过。复用既有科技解说及原配音完成43.83秒、10镜头、1080×1920/30fps单音轨工程验收片，付费API调用0。另有早期84秒无配音新闻截图验收。样片、原始网页截图、声音、浏览器会话和私有基线没有上传。
 
 公开源码可运行：
 
@@ -94,7 +129,7 @@ X访问失败时按 [截图提交说明](docs/X_SCREENSHOTS.md)补充。少量�
 python3 -B -m unittest discover -s tests -q
 ```
 
-公开副本本次运行84项测试，其中59项通过、25项因缺少私有历史任务文件而明确跳过；这与完整本机验收的84项全部通过不同。浏览器夹具另用已有Playwright Python运行：
+公开副本本次运行105项测试，其中80项通过、25项因缺少私有历史任务文件而明确跳过；这与完整本机验收的105项全部通过不同。浏览器夹具另用已有Playwright Python运行：
 
 ```bash
 python3 -B tests/evidence_browser_check.py

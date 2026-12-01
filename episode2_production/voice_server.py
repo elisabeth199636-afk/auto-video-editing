@@ -79,6 +79,11 @@ class Production(BaseProduction):
             except Exception:
                 target=TASK/'10_Output/02_第二期_咪仔2.0_静态回退版.mp4'
                 report=renderer.encode(target,self.audio_root/'完整配音/audio.wav',mode='basic')
+            try:
+                from storyboard_director.integration import after_render
+                target=after_render(target,TASK,timeline)
+            except Exception:
+                save(TASK/'09_Storyboard/director-hook-error.json',{'status':'fallback_original','error_code':'director_import_or_hook_failed'})
             quality=verify(target,timeline['duration'],True)
             quality.update(tail_padding_seconds=timeline['duration']-timeline['audioDurationSeconds'],full_human_listening='pending',original_source_footage_used=False)
             covered=TASK/'10_Output/03_第二期_咪仔2.0_深色封面.mp4'
@@ -89,11 +94,11 @@ class Production(BaseProduction):
             save(TASK/'09_Storyboard/第二期_含封面时间轴.json',covered_timeline)
             renderer.previews()
             save(TASK/'10_Output/voice-render-report.json',{'body':report,'cover':cover_report})
-            save(TASK/'10_Output/voice-quality-report.json',{'body':quality,'with_cover':cover_quality,'word_alignment':'official','aigc_watermark':'enabled in original TTS request; provider audio preserved'})
+            save(TASK/'10_Output/voice-quality-report.json',{'body':quality,'with_cover':cover_quality,'word_alignment':'official','aigc_watermark':{'audible_requested':result['metadata']['watermark_requested'],'implicit_metadata_requested':True,'provider_audio_preserved':True,'final_watermark_forensics':'not_performed'}})
             save(TASK/'visual_review.txt','九个场景采用统一字体、留白与颜色；字幕独占1395–1603区域。数据算例120+80+50=250为测试数据；无第三方视频或截图。原版、增强版、含封面版分别保留。字幕来自官方字词时间戳，含封面SRT整体顺延1秒。已验证完整MP4可解码、1080×1920、30fps、单音轨。全片人工试听与各平台预览仍待发布前检查。\n')
             self.files['final.mp4']=covered;self.files['captions.srt']=TASK/'08_Subtitles/第二期_咪仔2.0_含封面.srt'
             manifest=json.loads((TASK/'manifest.json').read_text());manifest['voice_gate']='technical_pilot_checked_audio_generated_full_listening_pending'
-            manifest['assets'].append({'asset_id':'TTS-MIZAI-02','title':'第二集咪仔2.0中文原创解说','source_url':'https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh','publisher':'Volcengine Doubao 2.0','published_at':'2026-12-01','accessed_at':'2026-12-01','local_path':str((self.audio_root/'完整配音/provider.mp3').relative_to(TASK)),'license_type':'generated using user subscribed service; account terms apply','commercial_use_allowed':None,'attribution_required':None,'permission_verified':False,'usage_status':'pending_review','related_scene':'all','suggested_start_time':1,'suggested_end_time':timeline['audioDurationSeconds']+1,'fallback_asset':'silent preview','notes':'水印选项开启；持续显示AI生成配音；未代替用户审阅账户条款。'})
+            manifest['assets'].append({'asset_id':'TTS-MIZAI-02','title':'第二集咪仔2.0中文原创解说','source_url':'https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh','publisher':'Volcengine Doubao 2.0','published_at':'2026-12-01','accessed_at':'2026-12-01','local_path':str((self.audio_root/'完整配音/provider.mp3').relative_to(TASK)),'license_type':'generated using user subscribed service; account terms apply','commercial_use_allowed':None,'attribution_required':None,'permission_verified':False,'usage_status':'pending_review','related_scene':'all','suggested_start_time':1,'suggested_end_time':timeline['audioDurationSeconds']+1,'fallback_asset':'silent preview','notes':'可听节奏标识请求：'+str(result['metadata']['watermark_requested'])+'；隐式元数据标识请求开启；持续显示AI生成配音；未代替用户审阅账户条款。'})
             save(TASK/'manifest.json',manifest)
             self.update('complete',video=str(covered),srt=str(self.files['captions.srt']),quality=str(TASK/'10_Output/voice-quality-report.json'),full_listening_pending=True)
         except Exception as e:self.failed(e)

@@ -1,6 +1,6 @@
 {
   "schema_version": "yingke-autoclip-local-1",
-  "preset_id": "yingke-autoclip-v1.1",
+  "preset_id": "yingke-autoclip-v1.2",
   "display_name": "映刻 AutoClip",
   "workspace_root": ".",
   "runtime_root": ".",
@@ -37,7 +37,9 @@
     "semantic_matching_phase": "explicit_context_verified_bindings_only"
   },
   "optional_modules": {
-    "news_evidence": "news_evidence/__init__.py"
+    "news_evidence": "news_evidence/__init__.py",
+    "storyboard_director": "storyboard_director/__init__.py",
+    "motion_templates": "motion_templates/__init__.py"
   },
   "theme": {
     "background": "#F2EDE4",
@@ -68,9 +70,11 @@
     "instruction": "自然清晰的中文教程解说，语速适中，条理分明。重点词适度强调，不使用夸张卡通腔。英文AI、OpenAI和token发音清晰。",
     "provider_format": "mp3",
     "working_format": "pcm_s16le_wav",
-    "aigc_watermark_requested": true,
+    "aigc_watermark_requested": false,
     "cache_relative_path": "private/tts2-cache",
-    "max_validated_audio_seconds_per_request": 180
+    "max_validated_audio_seconds_per_request": 180,
+    "aigc_metadata_requested": true,
+    "audible_watermark": false
   },
   "output_directories": [
     "01_Sources",
@@ -97,5 +101,12 @@
   "example_tasks": [
     "2026-11-28_Karpathy_AI实操_第01期",
     "2026-12-01_Karpathy_AI实操_第02期"
-  ]
+  ],
+  "storyboard_director": {
+    "enabled_in_motion": true,
+    "planner": "chat_import_or_explainable_rules",
+    "engine": "existing_Pillow_FFmpeg",
+    "hyperframes": "isolated_optional_0.10.4_probe",
+    "fallback": "original_video"
+  }
 }
