@@ -1,0 +1,109 @@
+# 自动视频剪辑 · 映刻 AutoClip
+
+在Codex聊天中提交链接、合法素材或文稿，调度本机工具制作中文竖屏短视频。此仓库保存**映刻 AutoClip v1.1的增量源码与技能**，包括新闻证据截图、原创信息动效、豆包2.0配音适配、字幕时间轴及视频导出。
+
+当前入口仍是聊天，由Codex完成内容核对和模块调度。新主题需要独立分镜与小适配器；现有案例不是任意话题的一键CLI。AutoClip Desktop作为外部本机环境使用，其安装程序及资源不在本仓库分发。
+
+## 工作流程
+
+素材输入 → 来源与事实核验 → 脚本/分镜 → 证据截图与素材权限 → 配音 → 字词时间戳对齐 → 画面增强 → 视觉检查 → MP4、字幕、封面和发布文案。
+
+默认输出1080×1920、9:16、30fps。Motion可回退Basic；保留原片，新增任务与增强版分别保存。配音预设为豆包语音合成2.0「黑猫侦探社咪仔2.0」，语速0.90、音量1.0、音高0、48kHz。
+
+## 当前实现范围
+
+| 环节 | 当前状态 |
+| --- | --- |
+| 新闻原始页面、标题/正文截图 | 已实现；可见DOM、JSON-LD、2倍像素比 |
+| 关键词位置 | DOM Range几何，包含跨节点与标题边界处理；不依赖OCR |
+| X截图 | 已实现采集/导入接口；本次真实公开访问失败，支持用户提供合法会话或真实截图 |
+| X普通、图片、引用和长文本结构 | 明确标记的本地夹具通过，不等同于真实X访问已打通 |
+| NewsHighlight、TweetCard、NewsCollage | 已实现；高亮、局部放大、逐段显示、透视和多卡片入场 |
+| TTS/字幕/合成 | 复用现有2.0客户端、缓存、官方词时间与FFmpeg |
+| 新闻视频获取、ASR、镜头切分 | 尚未接入本引擎的完整生产链 |
+| AI自动排序及视频视觉语义复核 | 尚未完成；目前使用经过上下文核对的显式绑定 |
+| Remotion | 已评估许可，当前未安装、未作为运行时依赖 |
+
+完整开源项目对应关系见 [OPEN_SOURCE.md](OPEN_SOURCE.md)。软件许可与新闻/推文/视频内容使用权分别审核。
+
+## 本机配置
+
+已经有AutoClip Desktop、系统Chrome与Pillow的macOS Apple Silicon环境可以优先复用。已验收环境包括AutoClip捆绑Python3.13.13、Playwright1.65.2、Pillow11.3.0和arm64 FFmpeg；离线代码也在系统Python3.9运行。
+
+```bash
+python3 -B tools/configure_runtime.py
+python3 -B -m news_evidence doctor
+```
+
+配置脚本只记录本地路径，不安装程序、不联网、不接收Key。生成的`config/runtime.local.json`不提交Git。缺少FFmpeg或字体时，显式提供路径：
+
+```bash
+python3 -B tools/configure_runtime.py \
+  --ffmpeg /path/to/ffmpeg --ffprobe /path/to/ffprobe \
+  --font /path/to/NotoSansSC-Medium.ttf \
+  --font-license /path/to/font-license.txt
+```
+
+字体文件自行准备；仓库仅保留Noto许可证文本，不包含字体二进制。可用环境变量`YINGKE_WORKSPACE`、`YINGKE_FFMPEG`、`YINGKE_FFPROBE`、`YINGKE_FONT`及`YINGKE_FONT_LICENSE`覆盖路径。
+
+安装聊天技能：
+
+```bash
+python3 -B tools/configure_runtime.py --install-skill
+```
+
+已有同名技能时默认保留；明确加`--replace-skill`才会先备份再替换。之后在同一台电脑的Codex新聊天中输入：
+
+```text
+使用 $yingke-autoclip，开启新闻证据素材，
+把这个链接制作成75秒中文竖屏视频：[链接]
+```
+
+仍未识别名称时，让聊天先读取本机`~/.codex/skills/yingke-autoclip/SKILL.md`。跨设备需先配置本机环境，技能文件不会携带旧聊天、API Key或用户素材。
+
+## 新闻证据模块
+
+```bash
+python3 -B -m news_evidence collect \
+  --request /path/to/sources.json --store /path/to/task/06_Graphics/evidence
+
+python3 -B -m news_evidence render \
+  --store /path/to/evidence --bindings /path/to/bindings.json \
+  --input /path/to/basic.mp4 --output /path/to/enhanced.mp4 --enable
+```
+
+详细请求格式、视图级授权记录、时间轴挂载、Token、失败日志与回滚方法见 [模块说明](news_evidence/README.txt)。默认采集结果为`reference_only`；有可核查使用依据的视图才进入公开模式。无依据则使用明确标记的原创摘要，未核验事实不伪装成真实报道。
+
+X访问失败时按 [截图提交说明](docs/X_SCREENSHOTS.md)补充。少量图片直接发，长推文/线程按顺序打包；原链接始终保留。截图不能代替需要剪辑的原始视频。
+
+## 配音与Key
+
+当前制作使用用户已开通的豆包2.0服务，不自动购买资源或切换付费供应商。Key仅从实际运行进程的`VOLCENGINE_TTS_API_KEY`读取，可使用已有隐藏输入或受保护的本机表单；不通过聊天、Git或任务配置传递。
+
+缓存命中复用音频。失败/不确定请求不自动重发，避免重复费用。没有Key时可生成无配音画面预览及完整文稿，阅读SRT必须明确标记为未对齐声音。
+
+`tts_extension/`保留独立3.0适配代码，未作为当前默认配音路径；不要混用2.0和3.0的音色、请求及鉴权参数。
+
+## 验证记录
+
+本机完整工作流曾通过84项离线测试、8组本地浏览器夹具及676个旧文件保护检查；真实NASA历史报道制作过84秒无配音画面验收片。样片、原始网页截图、声音和私有基线没有上传。
+
+公开源码可运行：
+
+```bash
+python3 -B -m unittest discover -s tests -q
+```
+
+公开副本本次运行84项测试，其中59项通过、25项因缺少私有历史任务文件而明确跳过；这与完整本机验收的84项全部通过不同。浏览器夹具另用已有Playwright Python运行：
+
+```bash
+python3 -B tests/evidence_browser_check.py
+```
+
+`episode_production/`、`episode2_production/`和`news_production/`保留具体案例适配代码，不能直接把旧事实当作新新闻。新任务须重新核验来源并创建独立适配器。
+
+## 发布与许可边界
+
+本次为清理后的源码快照，不包含原工作站Git历史、数据库、登录态、密钥、缓存、用户素材或成片。公开副本的路径改为本机配置，原有生产项目保持不变，见 [源码发布说明](docs/PUBLIC_EXPORT.md)。
+
+原创代码尚未指定统一对外开源许可证；公开可读不代表已授予任意再分发或商用许可。第三方项目保持各自许可，见 [第三方说明](THIRD_PARTY_NOTICES.md)。新闻截图、推文、采访、音色服务、字体及品牌使用条件也分别适用。
