@@ -1,0 +1,101 @@
+{
+  "schema_version": "yingke-autoclip-local-1",
+  "preset_id": "yingke-autoclip-v1.1",
+  "display_name": "映刻 AutoClip",
+  "workspace_root": ".",
+  "runtime_root": ".",
+  "runtime_override_env": "YINGKE_AUTOCLIP_ROOT",
+  "output_root": "outputs",
+  "ffmpeg": "/Applications/AutoClip Desktop.app/Contents/Resources/resources/ffmpeg/ffmpeg",
+  "ffprobe": "/Applications/AutoClip Desktop.app/Contents/Resources/resources/ffmpeg/ffprobe",
+  "font_source": null,
+  "font_license": null,
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "container": "mp4",
+    "codec": "h264",
+    "mode": "motion",
+    "fallback": "basic",
+    "default_target_seconds": 75,
+    "cover_intro_seconds": 1
+  },
+  "news_evidence": {
+    "enabled": true,
+    "module": "news_evidence",
+    "capture_policy": "provided_news_or_x_urls_only",
+    "release_policy": "approved_scoped_views_only",
+    "components": [
+      "NewsHighlight",
+      "TweetCard",
+      "NewsCollage"
+    ],
+    "on_capture_failure": "original_summary_or_legacy",
+    "on_render_failure": "legacy",
+    "video_acquisition_phase": "not_implemented",
+    "semantic_matching_phase": "explicit_context_verified_bindings_only"
+  },
+  "optional_modules": {
+    "news_evidence": "news_evidence/__init__.py"
+  },
+  "theme": {
+    "background": "#F2EDE4",
+    "ink": "#222222",
+    "dark": "#171717",
+    "brand": "#B95536",
+    "light_brand": "#E9C4AF",
+    "muted": "#66615B",
+    "line": "#C5BFB4",
+    "green": "#227D60",
+    "down": "#D84C4C",
+    "cover_background": "#111517",
+    "cover_ink": "#F4F0E8",
+    "cover_accent": "#E7875D"
+  },
+  "tts": {
+    "provider": "doubao_seed_tts_2",
+    "resource_id": "seed-tts-2.0",
+    "endpoint": "https://openspeech.bytedance.com/api/v3/tts/unidirectional",
+    "key_env": "VOLCENGINE_TTS_API_KEY",
+    "key_saved": false,
+    "voice_name": "黑猫侦探社咪仔2.0",
+    "speaker": "zh_female_mizai_uranus_bigtts",
+    "speed": 0.9,
+    "volume": 1.0,
+    "pitch": 0,
+    "sample_rate": 48000,
+    "instruction": "自然清晰的中文教程解说，语速适中，条理分明。重点词适度强调，不使用夸张卡通腔。英文AI、OpenAI和token发音清晰。",
+    "provider_format": "mp3",
+    "working_format": "pcm_s16le_wav",
+    "aigc_watermark_requested": true,
+    "cache_relative_path": "private/tts2-cache",
+    "max_validated_audio_seconds_per_request": 180
+  },
+  "output_directories": [
+    "01_Sources",
+    "02_Documents",
+    "03_Reference",
+    "04_Footage",
+    "05_Stock",
+    "06_Graphics",
+    "07_Audio",
+    "08_Subtitles",
+    "09_Storyboard",
+    "10_Output"
+  ],
+  "required_modules": [
+    "news_production/render.py",
+    "episode_production/render.py",
+    "episode_production/voice_server.py",
+    "episode2_production/render.py",
+    "episode2_production/voice_server.py",
+    "tts2_extension/client.py",
+    "tts2_extension/timeline.py",
+    "tts2_extension/run.py"
+  ],
+  "example_tasks": [
+    "2026-11-28_Karpathy_AI实操_第01期",
+    "2026-12-01_Karpathy_AI实操_第02期"
+  ]
+}

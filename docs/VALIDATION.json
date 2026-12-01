@@ -1,0 +1,20 @@
+{
+  "checked_on": "2026-12-01",
+  "public_source_copy": {
+    "discovered_tests": 84,
+    "passed_tests": 59,
+    "skipped_historical_fixture_tests": 25,
+    "paid_tts_requests": 0,
+    "new_packages_installed": 0
+  },
+  "prior_workstation_acceptance": {
+    "offline_tests_passed": 84,
+    "browser_fixture_groups_passed": 8,
+    "protected_private_files_unchanged": 676,
+    "news_visual_sample_seconds": 84,
+    "audio_in_news_visual_sample": false,
+    "real_X_public_access": "failed",
+    "private_fixtures_published": false
+  },
+  "scope": "Public-copy tests and prior workstation evidence are distinct. No private data or historical baseline is included."
+}

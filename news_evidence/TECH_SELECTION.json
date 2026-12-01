@@ -1,0 +1,117 @@
+{
+  "checked_on": "2026-12-01",
+  "new_paid_apis": 0,
+  "new_packages_installed": 0,
+  "selection": [
+    {
+      "repo": "microsoft/playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "license": "Apache-2.0",
+      "archived": false,
+      "last_push": "2026-12-01T05:42:52Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "Reuse installed Python package 1.65.2 and system Chrome, DSF=2, visible DOM + Range. No npm install/browser download."
+    },
+    {
+      "repo": "adbar/trafilatura",
+      "url": "https://github.com/adbar/trafilatura",
+      "license": "Apache-2.0",
+      "archived": false,
+      "last_push": "2026-11-27T14:46:44Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "Apache-2.0 optional extraction adapter; not installed because visible DOM + JSON-LD covers phase 1."
+    },
+    {
+      "repo": "Eyeseas/x-shot-skill",
+      "url": "https://github.com/Eyeseas/x-shot-skill",
+      "license": "MIT",
+      "archived": false,
+      "last_push": "2026-07-01T15:38:42Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "MIT design reference: native article capture, system Chrome, 2x. Independent Python implementation; no copied scripts or login/overlay bypass."
+    },
+    {
+      "repo": "xacnio/tweetcapture",
+      "url": "https://github.com/xacnio/tweetcapture",
+      "license": "MIT",
+      "archived": false,
+      "last_push": "2024-04-15T01:08:54Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "MIT; older last push and extra OpenCV/numpy path, not selected."
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "url": "https://github.com/yt-dlp/yt-dlp",
+      "license": "Unlicense",
+      "archived": false,
+      "last_push": "2026-12-01T06:21:05Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "Already in bundled Python (2026.8.19). Reserved for permission-confirmed videos in phase 3; no downloads in phase 1/2."
+    },
+    {
+      "repo": "SYSTRAN/faster-whisper",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "license": "MIT",
+      "archived": false,
+      "last_push": "2026-11-25T18:03:50Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "MIT, CPU path possible; GPU requirements CUDA. Not installed, no new models/weights, reserved for phase 3 evaluation."
+    },
+    {
+      "repo": "m-bain/whisperX",
+      "url": "https://github.com/m-bain/whisperX",
+      "license": "BSD-2-Clause",
+      "archived": false,
+      "last_push": "2026-11-21T12:32:21Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "BSD-2-Clause; README gives Mac CPU/int8 path; alignment/model dependency cost deferred, no installation."
+    },
+    {
+      "repo": "Breakthrough/PySceneDetect",
+      "url": "https://github.com/Breakthrough/PySceneDetect",
+      "license": "BSD-3-Clause",
+      "archived": false,
+      "last_push": "2026-11-30T03:53:16Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "BSD-3-Clause; FFmpeg required for splits, deferred to phase 3."
+    },
+    {
+      "repo": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "license": "NOASSERTION",
+      "archived": false,
+      "last_push": "2026-12-01T02:44:42Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "Custom license; some commercial entities require company license. Existing Pillow path meets phase 2, not installed."
+    },
+    {
+      "repo": "manalkaff/remotion-prompts",
+      "url": "https://github.com/manalkaff/remotion-prompts",
+      "license": "MIT",
+      "archived": false,
+      "last_push": "2026-02-02T05:33:07Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "MIT design reference only. Use DOM geometry rather than prompt's OCR; implement highlighting/perspective independently."
+    },
+    {
+      "repo": "FFmpeg/FFmpeg",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "license": "NOASSERTION",
+      "archived": false,
+      "last_push": "2026-11-30T18:17:25Z",
+      "readme_reviewed": true,
+      "license_reviewed": true,
+      "decision": "Reuse installed arm64 executable, no redistribution. License depends on build; current pipeline uses existing codec choices."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "voice_id": "multi_male_youyoujunzi_v3_uranus_bigtts",
+  "model_id": "doubao-seed-tts-3.0",
+  "language_code": "zh",
+  "speed": 1.08,
+  "volume": 1.0,
+  "pitch": 0,
+  "instructions": ["理性沉稳，自然口语化，重点数据适度重读，避免新闻播报腔。"],
+  "output_format": {"format": "pcm", "sample_rate": 48000},
+  "enable_subtitle": true,
+  "aigc_watermark": true,
+  "aigc_metadata": true,
+  "pcm_sample_width": 2,
+  "pcm_channels": 1,
+  "timeout_seconds": 15,
+  "total_timeout_seconds": 120
+}

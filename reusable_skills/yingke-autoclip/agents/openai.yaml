@@ -1,0 +1,4 @@
+interface:
+  display_name: "映刻 AutoClip"
+  short_description: "复用本机AutoClip工作流，把链接、素材或文稿制作成有声竖屏视频"
+  default_prompt: "使用 $yingke-autoclip，把我提供的链接、素材或文稿制作成中文竖屏短视频。"
