@@ -1,0 +1,289 @@
+[
+  {
+    "at": 0,
+    "scene": "original",
+    "title": "原版片头"
+  },
+  {
+    "at": 1,
+    "scene": "collage",
+    "title": "AI 生图\n有图层了",
+    "kicker": "NANO BANANA 3",
+    "sub": "一张图，如何变成可编辑的源文件？",
+    "assets": [
+      "desk",
+      "layers",
+      "paper",
+      "ink-arrow"
+    ],
+    "layout": "opening",
+    "transition": "paper"
+  },
+  {
+    "at": 5.12,
+    "scene": "broll",
+    "title": "以前，只有一张图",
+    "kicker": "扁平输出",
+    "sub": "改一个地方，可能得整张重来",
+    "assets": [
+      "desk"
+    ],
+    "layout": "full",
+    "transition": "cut"
+  },
+  {
+    "at": 9.415,
+    "scene": "type",
+    "title": "改一处。\n重来一遍。",
+    "kicker": "扁平图的代价",
+    "assets": [
+      "ink-underline",
+      "grain"
+    ],
+    "transition": "shutter"
+  },
+  {
+    "at": 11.795,
+    "scene": "concept",
+    "title": "交付物变了",
+    "kicker": "从图片到图层",
+    "sub": "图层可以分别修改",
+    "assets": [
+      "layers",
+      "paper",
+      "ink-arrow"
+    ],
+    "transition": "paper"
+  },
+  {
+    "at": 15.25,
+    "scene": "document",
+    "title": "Google 正式发布",
+    "kicker": "官方发布 · 2026.12.08",
+    "assets": [
+      "google-blog",
+      "paper"
+    ],
+    "transition": "cut"
+  },
+  {
+    "at": 18.33,
+    "scene": "data",
+    "title": "两份发布，\n讲清一件事",
+    "kicker": "发布日程 · 2026",
+    "assets": [
+      "launch-timeline",
+      "desk",
+      "grid"
+    ],
+    "transition": "paper"
+  },
+  {
+    "at": 22.15,
+    "scene": "document",
+    "title": "接进设计流程",
+    "kicker": "Google Cloud · 2026.12.09",
+    "assets": [
+      "google-cloud",
+      "paper"
+    ],
+    "transition": "cut"
+  },
+  {
+    "at": 27.155,
+    "scene": "concept",
+    "title": "点选局部",
+    "kicker": "01 / 精准修改",
+    "sub": "只动选中的部分",
+    "assets": [
+      "layers",
+      "grid",
+      "ink-arrow"
+    ],
+    "layout": "target",
+    "transition": "match"
+  },
+  {
+    "at": 31.645,
+    "scene": "concept",
+    "title": "拆成单独的层",
+    "kicker": "02 / 背景 · 物体 · 文字",
+    "sub": "补全原本被挡住的画面",
+    "assets": [
+      "layers",
+      "halftone"
+    ],
+    "transition": "match"
+  },
+  {
+    "at": 35.776,
+    "scene": "collage",
+    "title": "透明背景",
+    "kicker": "03 / 抠出对象",
+    "sub": "贴纸、图标或商品，可以独立使用",
+    "assets": [
+      "camera-cutout",
+      "halftone",
+      "ink-circle"
+    ],
+    "layout": "cutout",
+    "transition": "paper"
+  },
+  {
+    "at": 40.921,
+    "scene": "document",
+    "title": "分层 SVG",
+    "kicker": "Google Cloud · SVG 输出",
+    "assets": [
+      "google-svg",
+      "grid"
+    ],
+    "transition": "cut",
+    "layout": "detail"
+  },
+  {
+    "at": 45.396,
+    "scene": "type",
+    "title": "文字，\n仍然是文字。",
+    "kicker": "SVG / LIVE TEXT",
+    "assets": [
+      "ink-underline",
+      "grain"
+    ],
+    "transition": "shutter"
+  },
+  {
+    "at": 49.746,
+    "scene": "concept",
+    "title": "改色，不用重生",
+    "kicker": "精确到 HEX 色值",
+    "sub": "对象和背景各自独立",
+    "assets": [
+      "layers",
+      "grid"
+    ],
+    "layout": "palette",
+    "transition": "paper"
+  },
+  {
+    "at": 54.091,
+    "scene": "broll",
+    "title": "设计师怎么用？",
+    "kicker": "应用 01 / 视觉设计",
+    "assets": [
+      "desk"
+    ],
+    "layout": "split",
+    "transition": "cut"
+  },
+  {
+    "at": 58.577,
+    "scene": "collage",
+    "title": "进入设计工具",
+    "kicker": "Adobe Firefly · Figma Weave · Comfy",
+    "sub": "已有设计流程多了一个可编辑的起点",
+    "assets": [
+      "desk",
+      "layers",
+      "paper"
+    ],
+    "transition": "paper"
+  },
+  {
+    "at": 62.346,
+    "scene": "type",
+    "title": "精修，\n从图层开始。",
+    "kicker": "编辑观点",
+    "assets": [
+      "ink-underline",
+      "grain"
+    ],
+    "transition": "shutter"
+  },
+  {
+    "at": 67.176,
+    "scene": "collage",
+    "title": "同一设计，\n多套版本",
+    "kicker": "应用 02 / 品牌营销",
+    "sub": "文字和品牌色独立修改",
+    "assets": [
+      "camera",
+      "layers",
+      "paper"
+    ],
+    "layout": "versions",
+    "transition": "paper"
+  },
+  {
+    "at": 71.4,
+    "scene": "concept",
+    "title": "一处改字，\n保留风格",
+    "kicker": "本地化 · 品牌色",
+    "assets": [
+      "layers",
+      "grid"
+    ],
+    "layout": "palette",
+    "transition": "match"
+  },
+  {
+    "at": 74.717,
+    "scene": "broll",
+    "title": "把商品拿出来",
+    "kicker": "应用 03 / 电商设计",
+    "sub": "真实摄影，用于演示商品构图",
+    "assets": [
+      "camera"
+    ],
+    "layout": "full",
+    "transition": "cut"
+  },
+  {
+    "at": 78.45,
+    "scene": "collage",
+    "title": "同一个主体，\n三个位置",
+    "kicker": "详情页 · 广告 · 橱窗",
+    "assets": [
+      "camera-cutout",
+      "halftone",
+      "ink-arrow"
+    ],
+    "layout": "triptych",
+    "transition": "paper"
+  },
+  {
+    "at": 82.372,
+    "scene": "data",
+    "title": "成品图 → 源文件",
+    "kicker": "交付形式的变化",
+    "assets": [
+      "output-map",
+      "desk",
+      "grid"
+    ],
+    "transition": "cut"
+  },
+  {
+    "at": 86.85,
+    "scene": "concept",
+    "title": "图层，继续加工",
+    "kicker": "设计接力",
+    "sub": "保留背景、物体和文字",
+    "assets": [
+      "layers",
+      "halftone"
+    ],
+    "transition": "match"
+  },
+  {
+    "at": 91.5,
+    "scene": "type",
+    "title": "少返工。\n多做设计。",
+    "kicker": "编辑观点",
+    "assets": [
+      "ink-underline",
+      "grain"
+    ],
+    "transition": "shutter"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+  "secondary_source_url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3",
+  "mode": "timeline",
+  "points": [
+    {
+      "label": "Google 发布",
+      "value": "12/08"
+    },
+    {
+      "label": "Google Cloud 技术说明",
+      "value": "12/09"
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "assets": {
+    "paper": {
+      "path": "textures/paper.png",
+      "kind": "texture",
+      "tags": [
+        "背景",
+        "纸张",
+        "paper"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "464f9fadf1e943ad218641070d21fbbfcdc92a030930c70d7c16a62207a64606",
+      "dimensions": [
+        540,
+        960
+      ],
+      "transparent": false
+    },
+    "grain": {
+      "path": "textures/grain.png",
+      "kind": "texture",
+      "tags": [
+        "背景",
+        "纸张",
+        "grain"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "8810e6ca2cdf0a9ca28970130c98e46a232e0170d56386016dcca0284d604d61",
+      "dimensions": [
+        540,
+        960
+      ],
+      "transparent": false
+    },
+    "grid": {
+      "path": "textures/grid.png",
+      "kind": "texture",
+      "tags": [
+        "背景",
+        "纸张",
+        "grid"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "c8b5e8dd5a9f1873fb3e5d2ce4380a6ecd0dab0ed1580dd3d0371cc76e4d9e8e",
+      "dimensions": [
+        540,
+        960
+      ],
+      "transparent": false
+    },
+    "halftone": {
+      "path": "textures/halftone.png",
+      "kind": "texture",
+      "tags": [
+        "背景",
+        "纸张",
+        "halftone"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "80e6788a86075d3d349e2ee19955d5d7af4e89a290f0ca22cd22caf478ccf9df",
+      "dimensions": [
+        540,
+        960
+      ],
+      "transparent": false
+    },
+    "newsprint": {
+      "path": "textures/newsprint.png",
+      "kind": "texture",
+      "tags": [
+        "背景",
+        "纸张",
+        "newsprint"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "e3b653e59b485c01893625495cea3b7173d663a1c92f2994a4c4e54b73e8acf0",
+      "dimensions": [
+        540,
+        960
+      ],
+      "transparent": false
+    },
+    "flat": {
+      "path": "textures/flat.png",
+      "kind": "texture",
+      "tags": [
+        "背景",
+        "纸张",
+        "flat"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "67010f68421199cf97d27c415f0573983e74726e0b2b4dc167e0749246dd3a62",
+      "dimensions": [
+        540,
+        960
+      ],
+      "transparent": false
+    },
+    "ink-arrow": {
+      "path": "markers/ink-arrow.png",
+      "kind": "mark",
+      "tags": [
+        "标记",
+        "ink-arrow"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "afbd8b30e99e8eeed85f2f2985bfda5617d6836825c3714ed0ca882b383f0423",
+      "editable_svg": "markers/ink-arrow.svg",
+      "dimensions": [
+        244,
+        112
+      ],
+      "transparent": true
+    },
+    "ink-underline": {
+      "path": "markers/ink-underline.png",
+      "kind": "mark",
+      "tags": [
+        "标记",
+        "ink-underline"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "e4dc0a9dc37ec87aab2625ab29e15505aaddedfde57e8c02c7a32fbfd2767987",
+      "editable_svg": "markers/ink-underline.svg",
+      "dimensions": [
+        244,
+        112
+      ],
+      "transparent": true
+    },
+    "ink-circle": {
+      "path": "markers/ink-circle.png",
+      "kind": "mark",
+      "tags": [
+        "标记",
+        "ink-circle"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "362b00a9ccea59fe847a5a9f8c7fb258ce2dce1141512ccd989dd9c8c61754f2",
+      "editable_svg": "markers/ink-circle.svg",
+      "dimensions": [
+        244,
+        112
+      ],
+      "transparent": true
+    },
+    "ink-dash": {
+      "path": "markers/ink-dash.png",
+      "kind": "mark",
+      "tags": [
+        "标记",
+        "ink-dash"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "55bdb926838a2bdda26c1eb921d05bc20634dc3bc6a4f83c9cacaa21ac450aec",
+      "editable_svg": "markers/ink-dash.svg",
+      "dimensions": [
+        244,
+        112
+      ],
+      "transparent": true
+    },
+    "ink-connect": {
+      "path": "markers/ink-connect.png",
+      "kind": "mark",
+      "tags": [
+        "标记",
+        "ink-connect"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "29c42e104681179d1780a13d0a3c2d059743c2a82a21e5953edab002c0c5277a",
+      "editable_svg": "markers/ink-connect.svg",
+      "dimensions": [
+        244,
+        112
+      ],
+      "transparent": true
+    },
+    "ink-highlight": {
+      "path": "markers/ink-highlight.png",
+      "kind": "mark",
+      "tags": [
+        "标记",
+        "ink-highlight"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "d9e8d8e7cc41cd121906a513d8d3bd9a72e1c22c3066e9f0c8d988d2b88532f5",
+      "editable_svg": "markers/ink-highlight.svg",
+      "dimensions": [
+        244,
+        112
+      ],
+      "transparent": true
+    },
+    "layers": {
+      "path": "objects/layers.png",
+      "kind": "object",
+      "tags": [
+        "图层",
+        "图片",
+        "SVG",
+        "技术",
+        "图形"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "ccb52ef593fa368278d4e716de4ba17b5070e6da3146c3c758d697b876c6bf94",
+      "dimensions": [
+        420,
+        310
+      ],
+      "transparent": true
+    },
+    "torn-paper": {
+      "path": "masks/torn-paper.png",
+      "kind": "mask",
+      "tags": [
+        "撕纸",
+        "转场"
+      ],
+      "source": "本项目原创",
+      "license": "本项目原创，可随模块使用",
+      "approved": true,
+      "temporary": true,
+      "sha256": "cadcbb198bd0bc864b63ae3eb7af64db7d922a408fe1bae5e135c39eee12c560",
+      "dimensions": [
+        1080,
+        300
+      ],
+      "transparent": false
+    },
+    "desk": {
+      "path": "photography/desk.jpg",
+      "kind": "photo",
+      "tags": [
+        "电脑",
+        "设计",
+        "桌面",
+        "编辑",
+        "Photoshop"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk.jpg",
+      "license": "CC0 1.0",
+      "approved": true,
+      "temporary": true,
+      "sha256": "60b66382f620e1871fa3839fac52b5fe1d9e2a8e2474984615d21cceed73708b",
+      "author": "Radek Grzybowski",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "derived": "缩图；渲染时允许裁切与黑白处理",
+      "dimensions": [
+        1400,
+        1032
+      ],
+      "transparent": false
+    },
+    "camera": {
+      "path": "photography/camera.jpg",
+      "kind": "photo",
+      "tags": [
+        "摄影",
+        "电商",
+        "产品",
+        "商品"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Vintage_canon_camera_on_wooden_table_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "approved": true,
+      "temporary": true,
+      "sha256": "050dc65ed8c963a304dd12e50c362ea593b432ea03179c54810e5a6b7a570c27",
+      "author": "Chris Lawton",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "derived": "缩图；渲染时允许裁切与黑白处理",
+      "dimensions": [
+        1400,
+        953
+      ],
+      "transparent": false
+    },
+    "camera-cutout": {
+      "path": "photography/camera-cutout.png",
+      "kind": "photo",
+      "tags": [
+        "商品",
+        "透明",
+        "抠图"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Vintage_canon_camera_on_wooden_table_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "approved": true,
+      "temporary": true,
+      "sha256": "a8a0c1e01f88602e7f6e60cc0cc9320197f82f794256a2e1292a8d478a1b81e3",
+      "author": "Chris Lawton",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "derived": "基于 CC0 照片手工遮罩抠图",
+      "dimensions": [
+        1172,
+        711
+      ],
+      "transparent": true
+    },
+    "google-blog": {
+      "path": "evidence/google-blog.json",
+      "kind": "evidence",
+      "tags": [
+        "Google",
+        "发布",
+        "官方",
+        "设计流程",
+        "图层",
+        "SVG"
+      ],
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "license": "原文短引及原创转述，未复制报道截图；短引仅用于报道说明",
+      "approved": true,
+      "temporary": true,
+      "sha256": "77796f84b533757bd3ec665567eef555104a0bdf41cdab3554d0efefb179b5ad",
+      "use_scope": "本视频证据展示，第三方文本权利不转授",
+      "dimensions": null,
+      "transparent": false,
+      "scope": "sample"
+    },
+    "google-cloud": {
+      "path": "evidence/google-cloud.json",
+      "kind": "evidence",
+      "tags": [
+        "Google",
+        "发布",
+        "官方",
+        "设计流程",
+        "图层",
+        "SVG"
+      ],
+      "source": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3",
+      "license": "原文短引及原创转述，未复制报道截图；短引仅用于报道说明",
+      "approved": true,
+      "temporary": true,
+      "sha256": "5977c8bb0abe388384eb765461dd9c7f3d9bfda5e4574e133f94e9df37130fad",
+      "use_scope": "本视频证据展示，第三方文本权利不转授",
+      "dimensions": null,
+      "transparent": false,
+      "scope": "sample"
+    },
+    "google-svg": {
+      "path": "evidence/google-svg.json",
+      "kind": "evidence",
+      "tags": [
+        "Google",
+        "发布",
+        "官方",
+        "设计流程",
+        "图层",
+        "SVG"
+      ],
+      "source": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3",
+      "license": "原文短引及原创转述，未复制报道截图；短引仅用于报道说明",
+      "approved": true,
+      "temporary": true,
+      "sha256": "5526a25c95f93c160e3349ebcf396433d505f9dda4f46715e248914038386311",
+      "use_scope": "本视频证据展示，第三方文本权利不转授",
+      "dimensions": null,
+      "transparent": false,
+      "scope": "sample"
+    },
+    "launch-timeline": {
+      "path": "evidence/launch-timeline.json",
+      "kind": "data",
+      "tags": [
+        "发布",
+        "时间",
+        "图层",
+        "交付"
+      ],
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "license": "原始事实／原创图解",
+      "approved": true,
+      "temporary": true,
+      "sha256": "a6703b9d64de6ee66423c466b171808e05424a981909cc37573d3bc83c162f07",
+      "dimensions": null,
+      "transparent": false,
+      "scope": "sample"
+    },
+    "output-map": {
+      "path": "evidence/output-map.json",
+      "kind": "data",
+      "tags": [
+        "发布",
+        "时间",
+        "图层",
+        "交付"
+      ],
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "license": "原始事实／原创图解",
+      "approved": true,
+      "temporary": true,
+      "sha256": "c1e77a4756c46da9c294963d231b08cf65b5dc0165880c5b8e2e26da5e2c282d",
+      "dimensions": null,
+      "transparent": false,
+      "scope": "sample"
+    }
+  }
+}
