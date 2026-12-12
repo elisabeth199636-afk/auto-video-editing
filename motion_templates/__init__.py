@@ -107,7 +107,11 @@ class Templates:
             items=(visual_items or [p.strip() for p in re.split(r'[，。；]',text) if p.strip()])[:4]
             for n,b in enumerate(items):
                 y=750+n*145;self.panel(im,(x,y,900,y+105));self.text(im,b,(x+25,y+18),40,width=760,lines=1)
-                if n+1<len(items):self.text(im,'↓',(475,y+103),32,color=t['accent'],lines=1)
+                bounds=shot.get('element_bounds')
+                if bounds is not None:
+                    bounds[f'legacy-node-{n+1}']=(x,y,900,y+105)
+                if n+1<len(items) and not shot.get('suppress_connectors'):
+                    self.text(im,'↓',(475,y+103),32,color=t['accent'],lines=1)
         elif kind=='T11':
             self.text(im,'观点整理 · 非逐字引述',(x,730),28,color=t['accent'],lines=1)
             d.line((x,800,x,1240),fill=t['accent'],width=7);self.text(im,text,(x+45,805),58,width=750,lines=5)

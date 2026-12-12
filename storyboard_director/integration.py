@@ -13,6 +13,18 @@ def after_render(source,task,timeline):
             result=optional_existing(source,task,timeline,True)
             save(task/'09_Storyboard/director-integration.json',result)
             target=Path(result['video'])
+        v32=settings.get('editorial_v32',{})
+        if v32.get('enabled') is True:
+            from editorial_v31.run import optional
+            enhanced=optional(target,task,timeline,v32,edition='3.2')
+            if enhanced!=target:
+                return enhanced
+        v31=settings.get('editorial_v31',{})
+        if v31.get('enabled') is True:
+            from editorial_v31.run import optional
+            enhanced=optional(target,task,timeline,v31)
+            if enhanced!=target:
+                return enhanced
         editorial=settings.get('editorial_v3',{})
         if editorial.get('enabled') is True:
             try:

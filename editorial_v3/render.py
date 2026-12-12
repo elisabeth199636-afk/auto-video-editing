@@ -52,10 +52,10 @@ def baseline_shot(original, shot, fps, dst, log):
     with_log([FF,"-v","error","-nostdin","-n","-ss",f'{shot["start_frame"]/fps:.8f}',"-i",str(original),
               *encoder(fps,frames),str(dst)],log)
 
-def draw_shot(lib, board, shot, font, dst, log):
+def draw_shot(lib, board, shot, font, dst, log, canvas_factory=Canvas):
     frames=shot["end_frame"]-shot["start_frame"]
     fps=board["fps"]
-    canvas=Canvas(lib,font,board,shot)
+    canvas=canvas_factory(lib,font,board,shot)
     media=next((k for k in shot.get("assets",[]) if lib.assets[k]["kind"]=="video"),None)
     source=None
     with log.open("ab") as err:
@@ -100,7 +100,7 @@ def assert_shot(path, frames, fps):
     if int(video["nb_frames"]) != frames or abs(float(video["duration"]) - frames/fps) > .002:
         raise ValueError("镜头时钟不一致")
 
-def get_shot(lib, board, shot, original, original_hash, font, folder, version, fail_id):
+def get_shot(lib, board, shot, original, original_hash, font, folder, version, fail_id, canvas_factory=Canvas):
     fps=board["fps"]
     frames=shot["end_frame"]-shot["start_frame"]
     keydata={"version":version,"shot":shot,"fps":fps,"original":original_hash,
@@ -118,14 +118,17 @@ def get_shot(lib, board, shot, original, original_hash, font, folder, version, f
     errors=[]
     fallback=None
     try:
-        if shot["scene"]=="original":
+        if shot["scene"]=="original" or shot.get("layout_fallback"):
+            if shot.get("layout_fallback"):
+                fallback="original_time_range"
+                errors.append(shot["layout_fallback"])
             baseline_shot(original,shot,fps,partial,log)
         else:
             for _ in range(2):
                 try:
                     if shot["id"]==fail_id:raise ValueError("注入的镜头故障")
                     for asset in shot.get("assets",[]):lib.path(asset)
-                    draw_shot(lib,board,shot,font,partial,log)
+                    draw_shot(lib,board,shot,font,partial,log,canvas_factory)
                     assert_shot(partial,frames,fps)
                     break
                 except Exception as error:
@@ -143,7 +146,8 @@ def get_shot(lib, board, shot, original, original_hash, font, folder, version, f
     save(receipt,data)
     return data
 
-def render(original, timeline, output, work, *, index=DEFAULT_INDEX, beats=None, font=None, limit=None, fail_id=None):
+def render(original, timeline, output, work, *, index=DEFAULT_INDEX, beats=None, font=None, limit=None, fail_id=None,
+           planner=plan, canvas_factory=Canvas, library_factory=Library, preflight=None, edition="V3"):
     original,output,work=map(lambda p:Path(p).resolve(),(original,output,work))
     if output.exists() or not original.is_file():
         raise ValueError("原视频不存在或输出路径已存在")
@@ -163,24 +167,32 @@ def render(original, timeline, output, work, *, index=DEFAULT_INDEX, beats=None,
     shot_folder.mkdir(exist_ok=True)
     run=work/("run-"+uuid.uuid4().hex[:9])
     run.mkdir()
-    lib=Library(index,work/"images")
-    board=plan(timeline,lib.assets,beats)
+    lib=library_factory(index,work/"images")
+    board=planner(timeline,lib.assets,beats)
+    if preflight is not None:
+        save(run/"visual-qa.json",preflight(board,lib,font,canvas_factory))
     save(run/"storyboard.json",board)
     report={"status":"rendering","output":str(output),"run":str(run),"shots":[],
             "original":str(original),"input_audio":"copy AAC from original MP4","tts_calls":0,
             "fps":fps,"resolution":[1080,1920],"limit":limit}
+    if edition!="V3":
+        report.update(edition=edition,profile=board["profile"])
     save(run/"render.json",report)
     started=time.monotonic()
     limit_frames=min(video_frames,round(limit*fps)) if limit is not None else video_frames
     if not 0<limit_frames<=video_frames:raise ValueError("预览时长无效")
     try:
         version=digest(font)+"".join(digest(HERE/name) for name in ("scenes.py","render.py","director.py"))
+        if edition!="V3":
+            version += board["profile"]["digest"]
+            renderer_dir=Path(__import__("inspect").getfile(canvas_factory)).parent
+            version += "".join(digest(f) for f in sorted(renderer_dir.glob("*.py")))
         original_hash=digest(original)
         shots=[]
         for shot in board["shots"]:
             if shot["start_frame"]>=limit_frames:break
             # Reuse the complete boundary shot in the subsequent full export.
-            entry=get_shot(lib,board,shot,original,original_hash,font,shot_folder,version,fail_id)
+            entry=get_shot(lib,board,shot,original,original_hash,font,shot_folder,version,fail_id,canvas_factory)
             shots.append(entry)
             report["shots"].append(entry)
             save(run/"render.json",report)

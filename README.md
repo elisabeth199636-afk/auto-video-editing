@@ -33,6 +33,23 @@
 
 本次升级的接入设计、阶段结果与回滚说明见 [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)、[PHASE_REPORT.md](PHASE_REPORT.md)。长片视觉理解、ASR、自动网络素材排序、镜头复制/重排与同步重配音、Figma/MasterGo导入和稳定X登录会话仍未完成。
 
+## V3.2 连续叙事
+
+在 Codex 聊天中说“用映刻 AutoClip 把这篇文稿做成中文竖屏短视频”，再附上文稿或链接。新 Motion 任务默认选择 V3.2。重做旧片时可说“用 V3.2 重做这个项目的画面，复用原配音和字幕，先出 30 秒预览”，并提供项目目录。
+
+V3.2 按主题组织主场景，在同一画面内用多个信息节点推进。视觉继承和连续性检查记录在 visual-qa.json。基础版用 `--mode basic`，历史版用 `--editorial-v3` 或 `--editorial-v31`，单独关闭新版用 `--no-editorial-v32`。
+
+### 本地设计库与重放
+
+先按下文配置运行环境。将环境变量 `YINGKE_VISUAL_LIBRARY` 指向已配置的 Visual-Library 目录。设计库由外部维护，父目录的 AGENT_GUIDE.md 需注明 3.1 基础样式版本。库内 style/ 包含 STYLE_GUIDE、COMPOSITION_RULES、STORYBOARD_RULES、LAYOUT_RULES、TYPOGRAPHY_RULES、ANNOTATION_RULES、MOTION_RULES、VISUAL_QA 八份 Markdown，以及 visual-tokens.json 和 layout-tokens.json。后者的 continuity 提供 version、seconds、animation_seconds、minimum_shared_terms 和 review_gap。缺库时，聊天制片的后处理记录错误并回到上游成片。独立命令会直接报告缺失项。
+
+```bash
+python3 -B -m editorial_v31 read-guide
+python3 -B -m editorial_v31 render --edition 3.2 --original input.mp4 --timeline timeline.json --work work/v32 --output preview.mp4 --limit 30
+```
+
+完整导出时去掉 `--limit 30` 并指定新文件名。可通过 `--beats` 传入专题分镜，通过 `--assets` 传入已审核的素材索引。详见[导演指令](reusable_skills/yingke-autoclip/references/director-workflow.md)和[设计库接入](editorial_v31/README.md)。
+
 ## V3 混合媒介视觉
 
 在现有聊天入口说“启用 V3 视觉”，为本次任务添加可选的混合媒介画面。V3 使用原片、已对齐字幕和单条原声，按镜头缓存并导出新 MP4。镜头失败时使用原片同一时段，模块失败时返回已成功的上游成片。新的任务脚手架也支持 `--editorial-v3`。本机验收交付了 30 秒样片和 95.57 秒完整片。替换素材、复跑与回滚见 [V3 视觉模块](editorial_v3/README.md)。
